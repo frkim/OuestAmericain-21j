@@ -34,7 +34,7 @@ const etapes = [
       },
       {
         titre: "Au pied d’El Capitan",
-        trajet: ["El Portal, CA", "Yosemite Valley, CA"], allerRetour: true, km: 55, minutes: 80,
+        trajet: ["El Portal, CA", "Yosemite Village Parking, CA"], allerRetour: true, km: 55, minutes: 80,
         programme: "Entrer tôt dans la vallée, stationner une fois et privilégier les navettes disponibles. Marcher jusqu’à Lower Yosemite Fall puis pique-niquer près de Swinging Bridge. Regarder les grimpeurs aux jumelles depuis El Capitan Meadow.",
         nuit: "Motel à El Portal",
       },
@@ -47,13 +47,13 @@ const etapes = [
     jours: [
       {
         titre: "Traversée de la Sierra Nevada",
-        trajet: ["El Portal, CA", "Tioga Pass, CA", "Mammoth Lakes, CA"], km: 205, minutes: 240,
+        trajet: ["El Portal, CA", "Olmsted Point, CA", "Tenaya Lake, CA", "Tioga Pass, CA", "Mammoth Lakes, CA"], km: 205, minutes: 240,
         programme: "Si Tioga Road est ouverte, s’arrêter à Olmsted Point et au lac Tenaya, puis redescendre vers Lee Vining. En cas de fermeture, remplacer les nuits des 6 et 7 par Bakersfield puis Barstow via Fresno et la CA-58, avant de rejoindre Las Vegas par l’I-15.",
         nuit: "Airbnb à Mammoth Lakes",
       },
       {
         titre: "Les lacs de montagne",
-        trajet: ["Mammoth Lakes, CA", "June Lake Loop, CA"], allerRetour: true, km: 75, minutes: 90,
+        trajet: ["Mammoth Lakes, CA", "Gull Lake, June Lake, CA", "Grant Lake, Mono County, CA"], allerRetour: true, km: 85, minutes: 100,
         programme: "Prendre la route panoramique de June Lake, marcher sur les rives de Gull Lake et sortir le pique-nique. Après-midi libre à Mammoth pour une balade à vélo ou une pause au chalet avant la grande étape du lendemain.",
         nuit: "Airbnb à Mammoth Lakes",
       },
@@ -66,7 +66,7 @@ const etapes = [
     jours: [
       {
         titre: "De la montagne aux néons",
-        trajet: ["Mammoth Lakes, CA", "Bishop, CA", "Tonopah, NV", "Las Vegas, NV"], km: 575, minutes: 390,
+        trajet: ["Mammoth Lakes, CA", "Bishop, CA", "Tonopah, NV", "Las Vegas, NV"], km: 590, minutes: 405,
         programme: "Faire le plein et partir tôt. Passer par Bishop, l’US-6 et l’US-95 pour éviter la Vallée de la Mort. Alterner les conducteurs inscrits au contrat et prévoir une vraie pause à Tonopah. Dîner près du motel.",
         nuit: "Motel avec piscine à Las Vegas",
       },
@@ -95,7 +95,7 @@ const etapes = [
       },
       {
         titre: "Les cheminées de fée de Bryce",
-        trajet: ["Springdale, UT", "Bryce Canyon City, UT"], km: 145, minutes: 135,
+        trajet: ["Springdale, UT", "Zion-Mount Carmel Tunnel, UT", "Sunset Point, Bryce Canyon National Park, UT", "Bryce Canyon City, UT"], km: 155, minutes: 150,
         programme: "Traverser l’est de Zion par la route du mont Carmel si elle est ouverte. À Bryce, relier Sunrise Point et Sunset Point par le sentier de crête. Rester en hauteur pour admirer les hoodoos, sans s’exposer en cas d’orage.",
         nuit: "Motel à Bryce Canyon City",
       },
@@ -108,13 +108,13 @@ const etapes = [
     jours: [
       {
         titre: "Les courbes du Colorado",
-        trajet: ["Bryce Canyon City, UT", "Kanab, UT", "Page, AZ"], km: 250, minutes: 180,
+        trajet: ["Bryce Canyon City, UT", "Kanab, UT", "Horseshoe Bend Parking, Page, AZ", "Page, AZ"], km: 265, minutes: 195,
         programme: "Passer par Kanab puis rejoindre Page, une heure en arrière en juillet. Après une pause au frais, marcher jusqu’au belvédère de Horseshoe Bend si la température le permet. Emporter de l’eau même pour cette courte balade sans ombre.",
         nuit: "Motel à Page",
       },
       {
         titre: "Antelope Canyon et les mesas",
-        trajet: ["Page, AZ", "Kayenta, AZ", "Monument Valley Navajo Tribal Park"], km: 205, minutes: 150,
+        trajet: ["Page, AZ", "Lower Antelope Canyon, Page, AZ", "Kayenta, AZ", "Monument Valley Visitor Center, AZ"], km: 215, minutes: 165,
         programme: "Prévoir une visite guidée matinale d’Antelope Canyon, sous réserve des conditions de crue. Confirmer l’heure de rendez-vous avec le guide. Rejoindre Monument Valley à l’heure de la Nation navajo (+1 h sur Page). Admirer les Mittens depuis le belvédère.",
         nuit: "Motel à Monument Valley",
       },
@@ -127,13 +127,13 @@ const etapes = [
     jours: [
       {
         titre: "L’entrée par Desert View",
-        trajet: ["Monument Valley Navajo Tribal Park", "Cameron, AZ", "Desert View Watchtower, AZ", "Tusayan, AZ"], km: 300, minutes: 240,
+        trajet: ["Monument Valley Visitor Center, AZ", "Cameron, AZ", "Desert View Watchtower, AZ", "Grandview Point, Grand Canyon, AZ", "Tusayan, AZ"], km: 310, minutes: 250,
         programme: "Au lever du soleil, privilégier une excursion avec un guide navajo plutôt que la piste en SUV de location. Partir vers la rive sud du Grand Canyon via Cameron. S’arrêter à Desert View puis à Grandview Point. Reculer la montre d’une heure en quittant le territoire navajo.",
         nuit: "Motel à Tusayan",
       },
       {
         titre: "Panoramas de la rive sud",
-        trajet: ["Tusayan, AZ", "Grand Canyon Village, AZ"], allerRetour: true, km: 25, minutes: 40,
+        trajet: ["Tusayan, AZ", "Grand Canyon Visitor Center, South Rim, AZ"], allerRetour: true, km: 25, minutes: 40,
         programme: "Lever du soleil à Mather Point, puis balade sur le Rim Trail jusqu’au musée de géologie de Yavapai. Après une pause à l’ombre, utiliser les navettes pour rejoindre les belvédères de Hermit Road. Ne pas descendre dans le canyon par forte chaleur.",
         nuit: "Motel à Tusayan",
       },

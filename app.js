@@ -35,8 +35,8 @@ document.querySelector("#trajets tbody").innerHTML = trajets.map(jour => {
   return `<tr>
     <th scope="row">J${numero}</th>
     <td>${lienLieu(depart)}</td>
-    <td>${lienLieu(arrivee)}${jour.allerRetour ? " (retour)" : ""}
-      ${via.length ? `<div class="muted">via ${via.map(lienLieu).join(" → ")}</div>` : ""}</td>
+    <td>${via.length ? `<div class="muted">via ${via.map(lienLieu).join(" → ")}</div>` : ""}
+      ${lienLieu(arrivee)}${jour.allerRetour ? " (retour)" : ""}</td>
     <td>${jour.km} km</td><td>${duree(jour.minutes)}</td>
     <td><a href="https://www.google.com/maps/dir/?${params}" aria-label="Itinéraire du jour ${numero} sur Google Maps">Itinéraire</a></td>
   </tr>`;
