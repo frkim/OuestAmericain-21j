@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6098a1"/><stop offset=".47" stop-color="#ffce8c"/></linearGradient>
+    <g id="ridge">
+      <path fill="#ffad65" d="M0 0l73 7 74 29 116-5 41 15-15 49 47 26 22 51 80 34H0Z"/>
+      <path fill="#ca5433" d="M0 0l71 10 57 37 134-16 42 15-95 16 28 28-49 21 74 42 94 17 82 36H0Z"/>
+      <path fill="#7d3730" d="M0 0l46 20 6 31 36 9 4 16 121-13 24 27-58 22 62 43 115 15 82 36H0Z"/>
+      <path fill="#e1713f" d="M0 80l108 3 118-8 11 15-90 10-33-6L0 90Zm0 47 199 7 14 11-96-10Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v350H0Z"/>
+  <circle fill="#fff1c6" cx="270" cy="108" r="71"/>
+  <path fill="#ffe4b4" d="M99 100l138-21-33 13Zm230-29 191-29-72 21Z"/>
+  <path fill="#d78256" d="M0 103l142 19 40 18 81-5 26-15 57 5 7 18 42 7 22-28 183-15v243H0Z"/>
+  <path fill="#b8513d" d="M0 144l297 23 40 18 121-36 142 2v199H0Z"/>
+  <path fill="#f79a52" d="M0 164l351 31-135 9 110 15 161-17v148H0Z"/>
+  <path fill="#418495" d="M255 350l58-73-76-22 120-21-100-19 65-9-40 9 116 21-113 18 82 17-31 79Z"/>
+  <use href="#ridge" transform="translate(600 88) scale(-.8 1)"/>
+  <use href="#ridge" transform="translate(-50 96) scale(.79 1.24)"/>
+  <path fill="#442f37" d="M0 197l83 12 42 46 7 33 113 62H0Zm600-22-82 35-73 14-5 58-51 31-17 37h228Z"/>
+  <path fill="#192f39" d="M0 270l155 23 53 57H0Zm600-37-55 4-23 47-104 66h182Z"/>
+</svg>

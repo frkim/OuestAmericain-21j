@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#183b57"/><stop offset=".6" stop-color="#d36967"/><stop offset=".8" stop-color="#fda461"/></linearGradient>
+    <pattern id="windows" width="15" height="13" patternUnits="userSpaceOnUse"><path fill="#323450" d="M0 0h15v13H0Z"/><path fill="#ffc56d" d="M0 0h9v4H0Z"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v350H0Z"/>
+  <circle cx="387" cy="182" r="87" fill="#ffb873"/>
+  <path fill="#6b4355" d="M0 189l110-47 129 72 104-12 98-39 64 5 95-46v220H0Z"/>
+  <path fill="#352e47" d="M0 86h75v79h29v-30h30v75h45v-63h45v27h16v45h56l5-87-17-20h17l6-63 6 63h17l-17 21 4 86h64v-93h49v53h12v-20h43v66h115v125H0Z"/>
+  <path fill="url(#windows)" d="M0 106h59v127H0zm93 77h75v72H93zm269-5h46v94h-46zm156-71h82v140h-82Z"/>
+  <path stroke="#ffb258" stroke-width="5" fill="none" d="M454 259q45-76 45-188 6 119 43 188m-66-73h48m-40-44h30m-50 86h69"/>
+  <path fill="#1c2e43" d="M0 251l218-10 127 24 255-36v121H0Z"/>
+  <path fill="#ce5860" d="M171 350l158-86h31l112 86Z"/>
+  <path fill="#ffdf96" d="M192 350l139-86h3l-118 86zm237 0-75-86h3l95 86Z"/>
+  <path stroke="#1a3146" stroke-width="12" d="M132 320V148m108 148V148"/>
+  <path fill="#fff0c6" stroke="#e84942" stroke-width="8" d="M43 168l133-57q10-4 20 0l133 57q20 10 2 22l-133 55q-12 5-24 0L43 190q-17-10 0-22Z"/>
+  <path fill="#ed523d" d="M188 45l8 39 38 7-38 7-8 38-7-38-41-7 41-7Z"/>
+  <text x="186" y="191" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="bold" fill="#bc3729">LAS VEGAS</text>
+</svg>

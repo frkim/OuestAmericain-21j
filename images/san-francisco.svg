@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <defs>
+    <linearGradient id="s" x2="0" y2="1"><stop stop-color="#57a2b3"/><stop offset=".6" stop-color="#ffddaa"/></linearGradient>
+    <g id="tower" fill="#c94329" stroke="#952f25" stroke-width="3">
+      <path d="M-23 0h11l-1 224h-16Zm46 0H12l1 224h16Z"/>
+      <path d="M-15 7h30v12h-30zm0 37h30v11h-30zm0 39h30v11h-30zm0 40h30v11h-30zm0 40h30v11h-30z"/>
+      <path fill="#6c4540" d="M-34 221h68v13h-68Z"/>
+    </g>
+    <pattern id="w" width="10" height="220" patternUnits="userSpaceOnUse"><path d="M0 0v220" stroke="#953429" stroke-width="2"/></pattern>
+  </defs>
+  <path fill="url(#s)" d="M0 0h600v350H0z"/>
+  <circle cx="448" cy="114" r="68" fill="#ffefba"/>
+  <path fill="#fff2d1" d="M64 101l92-20 32 1 67-11-69 23zm298 2 103-9 135-32v15l-76 18zm-66 49 128-11 55 4Z"/>
+  <path fill="#659290" d="M0 140l67 15 59 31 82-23 62 29 59-21 36 11 85-31 24-1 38-17 88 12v104H0Z"/>
+  <path fill="#356673" d="M0 184l61-4 88 18 73-7 67 16 94-2 56-17 35 9 105-33 21 3v68H0Z"/>
+  <path fill="#3e91a0" d="M0 221h600v129H0Z"/>
+  <path fill="#ffdda4" d="M405 221h101l-69 5 34 4-54 5 76 5-97 3 58-5-52-6 29-4zm-49 37 105-6-36 6 50 4-76 1Zm34 23 97-7-30 6 24 3Z"/>
+  <use href="#tower" transform="translate(421 122) scale(.48)"/>
+  <path fill="url(#w)" d="M0 174Q140 156 232 37q67 150 189 87 112 88 179 69v9L0 246Z"/>
+  <path fill="none" stroke="#c43d21" stroke-width="5" d="M0 174Q140 156 232 37q67 150 189 87 112 88 179 69"/>
+  <use href="#tower" transform="translate(249 34)"/>
+  <path fill="#7c352d" d="M0 236l600-44v8L0 264Z"/>
+  <path fill="#ea5832" d="M0 233l600-43v5L0 246Z"/>
+  <path fill="#23505a" d="M0 195l67 42 77 20 56 44 67-14 54 22 84 8 127 33H0Z"/>
+  <path fill="#152f37" d="M0 230l74 29 27 36 15-5 21 17 49-1 99 44H0Zm600 56-78 20-38 24-54 20h170Z"/>
+  <path fill="#fff5d9" d="M531 268l-21 0 21-35zm3-21 9 19h-9Z"/><path fill="#323d49" d="M504 271h44l-8 5h-29Z"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#388d9c"/><stop offset=".55" stop-color="#ffe1a8"/></linearGradient>
+    <g id="spire">
+      <path fill="#ab4127" d="M0 218l13-58 12-10 3-57 9-20-3-34 3-16-3-8 7-14 19-1 10 15-9 11 2 32-6 9 7 44-2 15 13 22 7 42 15 28Z"/>
+      <path fill="#fa8540" d="M0 218l13-58 12-10 3-57 9-20-3-34 3-16-3-8 7-14 10 13-6 15 6 34-8 43 5 37-16 15-9 53Z"/>
+      <path fill="#ffcb78" d="M34 15l7-14 19-1 10 15-22-5-9 9zm2 19 15-7-7 46-7 4Zm-8 59 13-14-4 25-10 12Z"/>
+    </g>
+    <g id="row">
+      <use href="#spire"/><use href="#spire" transform="translate(56 37) scale(.84)"/><use href="#spire" transform="translate(109 12) scale(.95)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v350H0Z"/>
+  <circle cx="358" cy="111" r="65" fill="#ffeebf"/>
+  <path fill="#ffe2aa" d="M192 96l151-24-47 15zm182-23 118-25 96-3Z"/>
+  <path fill="#ba7762" d="M0 134l76-40 162 70 84-30 135 14 143-43v245H0Z"/>
+  <path fill="#863b30" d="M0 180l151 32 165-16 204 16 80-30v168H0Z"/>
+  <use href="#row" transform="translate(190 148) scale(.6)"/><use href="#row" transform="translate(296 163) scale(.6)"/>
+  <use href="#row" transform="translate(385 95) scale(1.1)"/><use href="#row" transform="translate(-25 56) scale(1.2)"/>
+  <use href="#row" transform="translate(128 135)"/><use href="#row" transform="translate(291 208) scale(.8)"/>
+  <path fill="#692e2b" d="M0 146l87 101 121 75 49-13 75 41H0Zm600 36-77 81-123 87h200Z"/>
+  <path fill="#193a3c" d="M0 213l41 31 2-33-17 7 18-32-10 3 18-41 15 41-7-4 15 33-14-5 4 45 65 41 91 51H0Zm600 11-110 85-1-32-16-1 15-32-7 3 15-47 16 49-7-4 15 35-19-4v38l-73 36h172Z"/>
+</svg>

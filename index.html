@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cap à l’Ouest — 21 jours dans l’Ouest américain en famille</title>
+  <meta name="description" content="Carnet de voyage du 1er au 21 juillet 2028 : de San Francisco à Los Angeles en SUV, entre grands parcs, motels et Airbnb.">
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="itineraire.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="accueil">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zm7-3v15m6-12v15"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.3m3.7 0h.3m3.7 0h.3M8 17.5h.3m3.7 0h.3"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2m0-18a4 4 0 0 1 0 8m2 3q4 1 4 5v2"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="M3 18v3h3v-3m12 0v3h3v-3M2 17v-5l2-2 2-6h12l2 6 2 2v6H2Zm2-7h16M1 8h3m16 0h3M5 14h2m10 0h2"/></symbol>
+    <symbol id="bed" viewBox="0 0 24 24"><path d="M2 20v-7q0-2 2-2h16q2 0 2 2v7M2 17h20M4 11V5h16v6m-13 0V8h3v3m4 0V8h3v3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap topbar">
+      <a href="#accueil" class="brand"><img src="images/logo.svg" width="52" height="44" alt="">Cap à l’Ouest</a>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="#accueil" aria-current="location">Accueil</a>
+        <a href="#itineraire">Itinéraire</a>
+        <a href="#carte">Carte</a>
+        <a href="#infos">Infos pratiques</a>
+      </nav>
+      <button class="btn journal"><svg><use href="#book"/></svg>Mon carnet</button>
+      <button class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero artwork">
+      <div class="wrap">
+        <p class="kicker">Road trip en famille <span>•</span> Juillet 2028</p>
+        <h1>L’Ouest<br>américain</h1>
+        <p class="route">San Francisco <svg><use href="#arrow"/></svg> Los Angeles</p>
+        <div class="actions">
+          <a href="#itineraire" class="btn primary">Explorer l’itinéraire <svg class="down"><use href="#arrow"/></svg></a>
+          <a href="#carte" class="btn outline"><svg><use href="#map"/></svg>Voir la carte</a>
+        </div>
+        <span class="caption"><svg><use href="#pin"/></svg>Monument Valley</span>
+      </div>
+    </section>
+    <ul class="wrap stats">
+      <li><span><svg><use href="#calendar"/></svg></span><div><strong>21 jours</strong>Du 1ᵉʳ au 21 juillet 2028</div></li>
+      <li><span><svg><use href="#users"/></svg></span><div><strong>4 voyageurs</strong>Parents & enfants de 20 et 18 ans</div></li>
+      <li><span><svg><use href="#car"/></svg></span><div><strong id="distance"></strong>En SUV à travers 4 États</div></li>
+      <li><span><svg><use href="#bed"/></svg></span><div><strong>20 nuits</strong>Airbnb & motels</div></li>
+    </ul>
+    <section class="wrap block" id="itineraire">
+      <p class="kicker">L’itinéraire</p>
+      <div class="section-head">
+        <h2>Les étapes du voyage</h2>
+        <div class="switch" role="group" aria-label="Affichage des étapes">
+          <button aria-pressed="true" aria-label="Grille" title="Grille"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
+          <button aria-pressed="false" aria-label="Liste" title="Liste"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></svg></button>
+        </div>
+      </div>
+      <noscript>Activez JavaScript pour afficher les étapes et utiliser le carnet.</noscript>
+      <div id="stages"></div>
+    </section>
+    <section class="wrap block" id="carte">
+      <p class="kicker">Les 4 États</p>
+      <h2>La carte du parcours</h2>
+      <div class="map-layout">
+        <div class="map">
+          <svg viewBox="0 0 640 426" aria-hidden="true">
+            <path fill="#99c6c6" d="M0 0h640v426H0z"/>
+            <path fill="#f1deba" d="M10 0h630v426H375l-44-37-86-8-13-28-38-15-10-25-72-19-16-55-39-72 11-35-23-51Z"/>
+            <path fill="#edd0a4" d="M219 0l-13 104 188 208 18-37 19 2 23-277Z"/>
+            <path fill="#f0c798" d="M360 426l34-114 18-37 19 2 6-75 203 10v214Z"/>
+            <path fill="none" stroke="#fff8e9" stroke-width="3" d="M219 0l-13 104 188 208m60-312-23 277-19-2-18 37-34 114m77-224 203 10"/>
+            <g fill="#82694f" font-size="15" letter-spacing="2" text-anchor="middle">
+              <text x="310" y="94">NEVADA</text><text x="534" y="103">UTAH</text>
+              <text x="534" y="363">ARIZONA</text><text transform="translate(170 221) rotate(42)">CALIFORNIE</text>
+            </g>
+            <path d="M68 139L173 160 223 151 244 177 322 162 400 251 466 198 502 160 535 210 594 207 510 256 479 293 413 309 239 347" fill="none" stroke="#ab4626" stroke-width="4" stroke-dasharray="7 6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <ol id="stops"></ol>
+      </div>
+      <p class="muted">Tracé indicatif, hors détours. Sélectionnez une étape pour lire le programme. Téléchargez les cartes routières avant de partir.</p>
+    </section>
+    <section class="wrap block" id="infos">
+      <p class="kicker">Avant de partir</p>
+      <h2>Infos pratiques</h2>
+      <p>Dates proposées : du 1ᵉʳ au 21 juillet 2028. Les durées de conduite sont estimées hors pauses et trafic. Rien n’est réservé : les conditions d’accès, horaires et tarifs de 2028 restent à confirmer.</p>
+      <details>
+        <summary>Formalités pour quatre adultes</summary>
+        <p>Pour chacun, vérifier passeport, conditions d’entrée et nécessité d’un visa ou d’une <a href="https://esta.cbp.dhs.gov/">autorisation ESTA</a> selon la nationalité et la situation. Prévoir une assurance santé et rapatriement. À 18 et 20 ans, les enfants comptent comme adultes pour les réservations, mais les jeux d’argent à Las Vegas et l’alcool restent interdits avant 21 ans.</p>
+      </details>
+      <details>
+        <summary>Airbnb et motels : 20 nuits à réserver</summary>
+        <p>Chercher des logements autorisés pour quatre adultes avec cuisine, deux chambres et trois couchages, ou comparer deux chambres de motel avec une chambre à deux grands lits. Vérifier les frais de ménage, les taxes, la climatisation, le stationnement et les conditions d’annulation. Confirmer l’âge minimum du titulaire de la réservation.</p>
+        <p>Privilégier d’abord les nuits près de Yosemite, Zion, Bryce, Monument Valley et du Grand Canyon. Garder les 6 et 7 juillet flexibles pour la traversée de la Sierra Nevada.</p>
+      </details>
+      <details>
+        <summary>SUV, carburant et budget</summary>
+        <p>Pas de voiture à San Francisco : retrait le 4 juillet (confirmer l’ouverture du comptoir ce jour férié), restitution à LAX le 21. Comparer les frais d’aller simple, le volume pour quatre valises, l’assurance, les franchises et les conducteurs supplémentaires. Vérifier les permis acceptés et les restrictions d’âge. Ne pas emprunter de piste non autorisée par le contrat.</p>
+        <p>Pour estimer le budget familial, additionner quatre vols multi-destinations, les 20 nuits, la location, les repas, les entrées, les visites guidées et les parkings. À 10 L/100 km, compter environ 336 L d’essence avant les détours. Faire le plein avant les longues portions désertiques.</p>
+      </details>
+      <details>
+        <summary>Accès aux parcs et réservations</summary>
+        <p>Surveiller les ouvertures de réservations pour <a href="https://www.nps.gov/alca/planyourvisit/index.htm">Alcatraz</a> et <a href="https://www.nps.gov/yose/planyourvisit/index.htm">Yosemite</a>. Vérifier l’ouverture de <a href="https://www.nps.gov/yose/planyourvisit/tioga.htm">Tioga Road</a> avant le départ (alternative au jour 6) et les navettes de <a href="https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm">Zion</a> et du <a href="https://www.nps.gov/grca/planyourvisit/index.htm">Grand Canyon</a>.</p>
+        <p>Comparer les droits d’entrée et les <a href="https://www.nps.gov/planyourvisit/passes.htm">pass des parcs nationaux</a> selon le lieu de résidence. Prévoir séparément les sites de la Nation navajo : réserver un <a href="https://navajonationparks.org/antelope-canyon-tour-operators/">guide pour Antelope Canyon</a> et consulter les consignes de <a href="https://navajonationparks.org/visit/monument-valley/">Monument Valley</a>.</p>
+      </details>
+      <details>
+        <summary>Chaleur, orages et décalages horaires</summary>
+        <p>Prévoir de l’eau pour chacun et une réserve dans le SUV, chapeaux, protection solaire et pauses au frais. Marcher tôt, renoncer en cas de chaleur extrême et consulter les alertes météo, incendie et crues soudaines. Éviter les canyons étroits en cas de risque d’orage, même éloigné.</p>
+        <p>En juillet, selon les règles actuelles, l’Utah et la Nation navajo ont une heure d’avance sur la Californie, le Nevada et la majeure partie de l’Arizona, dont Page. Demander l’heure locale retenue par chaque guide.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#accueil"><img src="images/logo.svg" width="44" height="37" alt="">Cap à l’Ouest</a><a href="#accueil">Retour en haut ↑</a></footer>
+  <dialog id="stage" aria-labelledby="stage-title">
+    <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <div id="program"></div>
+  </dialog>
+  <dialog id="journal" aria-labelledby="journal-title">
+    <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <p class="kicker">Juillet 2028</p>
+    <h2 id="journal-title">Mon carnet</h2>
+    <label for="day">Ma journée</label>
+    <select id="day"></select>
+    <div id="recap"></div>
+    <label for="note">Mes notes et souvenirs</label>
+    <textarea id="note" rows="5" placeholder="Une anecdote, une bonne adresse, le moment préféré de la journée…"></textarea>
+    <p id="status" class="muted" role="status"></p>
+    <button class="btn" id="print">Imprimer les 21 jours avec mes notes</button>
+  </dialog>
+  <section id="paper">
+    <h2>L’Ouest américain en famille</h2>
+    <p>San Francisco → Los Angeles · Du 1ᵉʳ au 21 juillet 2028 · 4 adultes en SUV</p>
+    <div></div>
+  </section>
+</body>
+</html>
