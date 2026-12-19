@@ -1,6 +1,74 @@
 const jours = etapes.flatMap(etape => etape.jours);
-const distance = jours.reduce((total, jour) => total + (jour.km || 0), 0);
-document.querySelector("#distance").textContent = `≈ ${distance.toLocaleString("fr-FR")} km`;
+const trajets = jours.filter(jour => jour.trajet);
+const distance = trajets.reduce((total, jour) => total + jour.km, 0);
+const kilometres = `${distance.toLocaleString("fr-FR")} km`;
+document.querySelector("#distance").textContent = `≈ ${kilometres}`;
+document.querySelector("#km").textContent = kilometres;
+document.querySelector("#temps").textContent = duree(trajets.reduce((total, jour) => total + jour.minutes, 0));
+
+function duree(minutes) {
+  if (minutes < 60) return `${minutes} min`;
+  const reste = minutes % 60;
+  return `${Math.floor(minutes / 60)} h${reste ? ` ${String(reste).padStart(2, "0")}` : ""}`;
+}
+
+function lieux(jour) {
+  return jour.allerRetour ? [...jour.trajet, jour.trajet[0]] : jour.trajet;
+}
+
+function nomLieu(lieu) {
+  return lieu.split(",")[0];
+}
+
+function lienLieu(lieu) {
+  return `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lieu)}">${nomLieu(lieu)}</a>`;
+}
+
+document.querySelector("#trajets tbody").innerHTML = trajets.map(jour => {
+  const numero = jours.indexOf(jour) + 1;
+  const parcours = lieux(jour);
+  const depart = parcours[0];
+  const arrivee = parcours.at(-1);
+  const via = parcours.slice(1, -1);
+  const params = new URLSearchParams({ api: 1, origin: depart, destination: arrivee, travelmode: "driving" });
+  if (via.length) params.set("waypoints", via.join("|"));
+  return `<tr>
+    <th scope="row">J${numero}</th>
+    <td>${lienLieu(depart)}</td>
+    <td>${lienLieu(arrivee)}${jour.allerRetour ? " (retour)" : ""}
+      ${via.length ? `<div class="muted">via ${via.map(lienLieu).join(" → ")}</div>` : ""}</td>
+    <td>${jour.km} km</td><td>${duree(jour.minutes)}</td>
+    <td><a href="https://www.google.com/maps/dir/?${params}" aria-label="Itinéraire du jour ${numero} sur Google Maps">Itinéraire</a></td>
+  </tr>`;
+}).join("");
+
+const voyageurs = 4;
+const depenses = [
+  ["Vols multi-destinations", "billets", voyageurs, 1100],
+  ["Airbnb pour quatre", "nuits", 8, 250],
+  ["Motels pour quatre", "nuits", 12, 180],
+  ["Repas et courses", "journées-personnes", jours.length * voyageurs, 45],
+  ["Location du SUV, assurance et aller simple", "jours", 18, 95],
+  ["Essence à 10 L/100 km", "L", Math.ceil(distance / 10), 1.20],
+  ["Parkings et transports locaux", "forfait", 1, 300],
+  ["ESTA si éligibles", "demandes", voyageurs, 45],
+  ["Assurance voyage", "adultes", voyageurs, 90],
+  ["Parcs nationaux (pass non-résident)", "pass", 1, 250],
+  ["Antelope Canyon et Monument Valley", "adultes", voyageurs, 180],
+  ["Alcatraz, vélos et spectacles", "adultes", voyageurs, 220],
+  ["Imprévus", "réserve", 1, 800],
+];
+const euros = montant => montant.toLocaleString("fr-FR", {
+  style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(montant) ? 0 : 2,
+});
+let total = 0;
+document.querySelector("#budget tbody").innerHTML = depenses.map(([poste, unite, quantite, prix]) => {
+  const montant = quantite * prix;
+  total += montant;
+  return `<tr><th scope="row">${poste}</th><td>${quantite} ${unite} × ${euros(prix)}</td><td>${euros(montant)}</td></tr>`;
+}).join("");
+document.querySelector("#total").textContent = euros(total);
+document.querySelector("#moyenne").textContent = euros(total / voyageurs);
 
 const nav = document.querySelector("nav");
 const menu = document.querySelector(".menu");
@@ -85,7 +153,7 @@ function programmeJour(jour) {
   return `<article>
     <p class="kicker">Jour ${numero} · ${numero === 1 ? "1ᵉʳ" : numero} juillet</p>
     <h3>${jour.titre}</h3>
-    ${jour.trajet ? `<p class="drive">${icone("car")}${jour.trajet} · ${jour.km} km · ≈ ${jour.duree}</p>` : ""}
+    ${jour.trajet ? `<p class="drive">${icone("car")}${lieux(jour).map(nomLieu).join(" → ")} · ${jour.km} km · ≈ ${duree(jour.minutes)}</p>` : ""}
     <p>${jour.programme}</p>
     <p class="stay">${icone("bed")}${jour.nuit || "Départ de Los Angeles · Pas de nuit sur place"}</p>
   </article>`;
