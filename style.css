@@ -229,6 +229,21 @@ h3 { font-size: 25px; font-weight: 650; }
 .drive { color: var(--rust); }
 dialog .actions { justify-content: space-between; margin-top: 28px; }
 .btn:disabled { opacity: .4; cursor: default; }
+.write { display: inline-flex; gap: 8px; font-size: 15px; color: var(--rust); font-weight: bold; }
+.write:hover { text-decoration: underline; }
+label { display: block; margin: 20px 0 6px; font-weight: bold; }
+select, textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #bcb5a5;
+  border-radius: 10px;
+  background: white;
+  padding: 10px;
+  resize: vertical;
+}
+#paper { display: none; }
 
 @media (max-width: 1150px) {
   .wrap { width: 91%; }
@@ -301,4 +316,16 @@ dialog .actions { justify-content: space-between; margin-top: 28px; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   .card { transition: none; }
+}
+@media print {
+  @page { margin: 16mm; }
+  body, body:has(dialog[open]) { background: white; overflow: visible; font-size: 10pt; }
+  header, main, footer, dialog[open], dialog::backdrop { display: none; }
+  #paper { display: block; }
+  #paper h2 { font-size: 22pt; }
+  #paper h3 { font-size: 15pt; }
+  #paper p { margin-block: 5pt; }
+  .drive, .stay { font-size: 10pt; }
+  article { break-inside: avoid; margin-top: 12pt; padding-top: 8pt; }
+  .memory { white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2pt solid var(--rust); padding-left: 8pt; }
 }

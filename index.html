@@ -125,5 +125,22 @@
     <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
     <div id="program"></div>
   </dialog>
+  <dialog id="journal" aria-labelledby="journal-title">
+    <button class="close" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+    <p class="kicker">Juillet 2028</p>
+    <h2 id="journal-title">Mon carnet</h2>
+    <label for="day">Ma journée</label>
+    <select id="day"></select>
+    <div id="recap"></div>
+    <label for="note">Mes notes et souvenirs</label>
+    <textarea id="note" rows="5" placeholder="Une anecdote, une bonne adresse, le moment préféré de la journée…"></textarea>
+    <p id="status" class="muted" role="status"></p>
+    <button class="btn" id="print">Imprimer les 21 jours avec mes notes</button>
+  </dialog>
+  <section id="paper">
+    <h2>L’Ouest américain en famille</h2>
+    <p>San Francisco → Los Angeles · Du 1ᵉʳ au 21 juillet 2028 · 4 adultes en SUV</p>
+    <div></div>
+  </section>
 </body>
 </html>

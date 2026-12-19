@@ -92,7 +92,10 @@ function programmeJour(jour) {
 }
 
 const dialogue = document.querySelector("#stage");
-dialogue.querySelector(".close").onclick = () => dialogue.close();
+document.querySelectorAll("dialog").forEach(fenetre => {
+  fenetre.querySelector(".close").onclick = () => fenetre.close();
+});
+
 function afficherEtape(i) {
   const etape = etapes[i];
   const contenu = dialogue.querySelector("#program");
@@ -104,10 +107,80 @@ function afficherEtape(i) {
       <button class="btn" ${i === 0 ? "disabled" : ""}>Précédente</button>
       <button class="btn primary">${i === etapes.length - 1 ? "Terminer" : "Étape suivante"}</button>
     </div>`;
-  const [precedent, suivant] = contenu.querySelectorAll("button");
+  contenu.querySelectorAll("article").forEach((article, index) => {
+    const bouton = document.createElement("button");
+    bouton.className = "write";
+    bouton.innerHTML = `${icone("book")}Écrire dans mon carnet`;
+    bouton.onclick = () => ouvrirCarnet(jours.indexOf(etape.jours[index]));
+    article.append(bouton);
+  });
+  const [precedent, suivant] = contenu.querySelectorAll(".actions button");
   precedent.onclick = () => afficherEtape(i - 1);
   suivant.onclick = () => i === etapes.length - 1 ? dialogue.close() : afficherEtape(i + 1);
   dialogue.showModal();
   dialogue.querySelector(".close").focus();
   dialogue.scrollTop = 0;
 }
+
+const carnet = document.querySelector("#journal");
+const selecteur = document.querySelector("#day");
+const note = document.querySelector("#note");
+const statut = document.querySelector("#status");
+const notes = [];
+const cle = index => `cap-ouest-2028-07-${index + 1}`;
+const avertissement = "Stockage indisponible. Les dernières modifications seront perdues en quittant la page. Imprimez votre carnet pour les conserver.";
+
+jours.forEach((jour, index) => {
+  selecteur.add(new Option(`Jour ${index + 1} — ${jour.titre}`, index));
+  try {
+    notes[index] = localStorage.getItem(cle(index)) || "";
+  } catch {
+    statut.textContent = avertissement;
+  }
+});
+
+function afficherJour() {
+  const index = selecteur.selectedIndex;
+  document.querySelector("#recap").innerHTML = programmeJour(jours[index]);
+  note.value = notes[index] || "";
+  if (statut.textContent !== avertissement) {
+    statut.textContent = "Sauvegarde automatique dans ce navigateur uniquement.";
+  }
+}
+
+function ouvrirCarnet(index) {
+  selecteur.selectedIndex = index;
+  afficherJour();
+  carnet.showModal();
+  carnet.scrollTop = 0;
+}
+
+document.querySelector(".journal").onclick = () => ouvrirCarnet(selecteur.selectedIndex);
+selecteur.onchange = afficherJour;
+note.oninput = () => {
+  const index = selecteur.selectedIndex;
+  notes[index] = note.value;
+  try {
+    if (note.value) localStorage.setItem(cle(index), note.value);
+    else localStorage.removeItem(cle(index));
+    if (statut.textContent !== avertissement) statut.textContent = "Notes enregistrées dans ce navigateur uniquement.";
+  } catch {
+    statut.textContent = avertissement;
+  }
+};
+
+document.querySelector("#print").onclick = () => window.print();
+window.addEventListener("beforeprint", () => {
+  const pages = document.querySelector("#paper div");
+  pages.innerHTML = jours.map(programmeJour).join("");
+  if (carnet.open) {
+    pages.querySelectorAll("article").forEach((article, index) => {
+      if (!notes[index]) return;
+      const souvenir = document.createElement("p");
+      souvenir.textContent = notes[index];
+      souvenir.className = "memory";
+      article.append(souvenir);
+    });
+  }
+});
+window.addEventListener("afterprint", () => document.querySelector("#paper div").replaceChildren());
