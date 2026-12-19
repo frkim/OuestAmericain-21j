@@ -35,38 +35,45 @@ document.querySelector("#trajets tbody").innerHTML = trajets.map(jour => {
   return `<tr>
     <th scope="row">J${numero}</th>
     <td>${lienLieu(depart)}</td>
-    <td>${lienLieu(arrivee)}${jour.allerRetour ? " (retour)" : ""}
-      ${via.length ? `<div class="muted">via ${via.map(lienLieu).join(" → ")}</div>` : ""}</td>
+    <td>${via.length ? `<div class="muted">via ${via.map(lienLieu).join(" → ")}</div>` : ""}
+      ${lienLieu(arrivee)}${jour.allerRetour ? " (retour)" : ""}</td>
     <td>${jour.km} km</td><td>${duree(jour.minutes)}</td>
     <td><a href="https://www.google.com/maps/dir/?${params}" aria-label="Itinéraire du jour ${numero} sur Google Maps">Itinéraire</a></td>
   </tr>`;
 }).join("");
 
 const voyageurs = 4;
+const nuits = type => jours.filter(jour => jour.nuit?.startsWith(type)).length;
+const joursLocation = jours.indexOf(trajets.at(-1)) - jours.indexOf(trajets[0]) + 1;
+const litres = Math.ceil(distance * 1.1 * 10 / 100);
 const depenses = [
-  ["Vols multi-destinations", "billets", voyageurs, 1100],
-  ["Airbnb pour quatre", "nuits", 8, 250],
-  ["Motels pour quatre", "nuits", 12, 180],
+  ["Vols Paris → San Francisco et Los Angeles → Paris", "billets", voyageurs, 1100],
+  ["Airbnb pour quatre", "nuits", nuits("Airbnb"), 250],
+  ["Motel, une chambre à deux grands lits", "nuits", nuits("Motel"), 200],
   ["Repas et courses", "journées-personnes", jours.length * voyageurs, 45],
-  ["Location du SUV, assurance et aller simple", "jours", 18, 95],
-  ["Essence à 10 L/100 km", "L", Math.ceil(distance / 10), 1.20],
-  ["Parkings et transports locaux", "forfait", 1, 300],
+  ["Location du SUV, assurance et aller simple", "jours", joursLocation, 95],
+  ["Essence à 10 L/100 km, détours inclus (+10 %)", "L", litres, 1.20],
+  ["Parkings et péages", "forfait", 1, 200],
+  ["Transports locaux et ferry", "adultes", voyageurs, 60],
   ["ESTA si éligibles", "demandes", voyageurs, 45],
   ["Assurance voyage", "adultes", voyageurs, 90],
   ["Parcs nationaux (pass non-résident)", "pass", 1, 250],
-  ["Antelope Canyon et Monument Valley", "adultes", voyageurs, 180],
-  ["Alcatraz, vélos et spectacles", "adultes", voyageurs, 220],
-  ["Imprévus", "réserve", 1, 800],
+  ["Visites guidées à Antelope Canyon et Monument Valley", "adultes", voyageurs, 190],
+  ["Alcatraz, vélos, Neon Museum et spectacle", "adultes", voyageurs, 260],
 ];
 const euros = montant => montant.toLocaleString("fr-FR", {
   style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(montant) ? 0 : 2,
 });
-let total = 0;
+let sousTotal = 0;
 document.querySelector("#budget tbody").innerHTML = depenses.map(([poste, unite, quantite, prix]) => {
   const montant = quantite * prix;
-  total += montant;
+  sousTotal += montant;
   return `<tr><th scope="row">${poste}</th><td>${quantite} ${unite} × ${euros(prix)}</td><td>${euros(montant)}</td></tr>`;
 }).join("");
+const reserve = Math.ceil(sousTotal * 0.1);
+const total = sousTotal + reserve;
+document.querySelector("#sous-total").textContent = euros(sousTotal);
+document.querySelector("#reserve").textContent = euros(reserve);
 document.querySelector("#total").textContent = euros(total);
 document.querySelector("#moyenne").textContent = euros(total / voyageurs);
 
