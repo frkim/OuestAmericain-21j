@@ -29,6 +29,7 @@
         <a href="#accueil" aria-current="location">Accueil</a>
         <a href="#itineraire">Itinéraire</a>
         <a href="#carte">Carte</a>
+        <a href="#trajets">Trajets</a>
         <a href="#infos">Infos pratiques</a>
       </nav>
       <button class="btn journal"><svg><use href="#book"/></svg>Mon carnet</button>
@@ -89,6 +90,18 @@
         <ol id="stops"></ol>
       </div>
       <p class="muted">Tracé indicatif, hors détours. Sélectionnez une étape pour lire le programme. Téléchargez les cartes routières avant de partir.</p>
+    </section>
+    <section class="wrap block" id="trajets">
+      <p class="kicker">Au volant</p>
+      <h2>Les trajets en SUV</h2>
+      <p>Ouvrez un lieu ou un itinéraire dans Google Maps. Les estimations incluent les retours indiqués, hors pauses et trafic. Le passage par Tioga Pass dépend de l’ouverture de la route.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Trajets en SUV">
+        <table aria-label="Trajets par jour de juillet">
+          <thead><tr><th>Jour</th><th>Départ</th><th>Arrivée et étapes</th><th>Distance</th><th>Durée</th><th>Google Maps</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th colspan="3">Total estimé</th><td id="km"></td><td id="temps"></td><td></td></tr></tfoot>
+        </table>
+      </div>
     </section>
     <section class="wrap block" id="infos">
       <p class="kicker">Avant de partir</p>

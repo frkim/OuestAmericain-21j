@@ -203,7 +203,14 @@ h2 { font-size: clamp(36px, 3.25vw, 51px); font-weight: 670; }
 .muted { color: #546463; font-size: 14px; }
 #infos p { max-width: 85ch; }
 #infos > p { margin-bottom: 32px; }
-details a { text-decoration: underline; color: var(--rust); }
+details a, table a { text-decoration: underline; color: var(--rust); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; text-align: left; background: var(--white); }
+th, td { padding: 12px 16px; }
+thead { background: var(--ink); color: var(--white); }
+tbody tr { border-bottom: 1px solid var(--line); }
+tfoot { background: #f3e7da; font-weight: bold; }
+#trajets td:nth-last-child(2), #trajets td:nth-last-child(3) { white-space: nowrap; }
 summary { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 19px; cursor: pointer; padding: 20px 0; }
 summary::after { content: "+"; color: var(--rust); font-size: 24px; }
 details[open] summary::after { content: "−"; }

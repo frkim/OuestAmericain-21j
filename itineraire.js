@@ -28,13 +28,13 @@ const etapes = [
     jours: [
       {
         titre: "Des collines au granit",
-        trajet: "San Francisco → Mariposa → El Portal", km: 315, duree: "4 h 30",
+        trajet: ["San Francisco, CA", "Mariposa, CA", "El Portal, CA"], km: 315, minutes: 270,
         programme: "Retirer le SUV de bonne heure et faire les courses avant de quitter la baie. C’est la fête nationale : prévoir des ralentissements. Pause à Mariposa, puis suivre la Merced River par la CA-140 jusqu’au motel.",
         nuit: "Motel à El Portal",
       },
       {
         titre: "Au pied d’El Capitan",
-        trajet: "El Portal ↔ Yosemite Valley", km: 55, duree: "1 h 20",
+        trajet: ["El Portal, CA", "Yosemite Valley, CA"], allerRetour: true, km: 55, minutes: 80,
         programme: "Entrer tôt dans la vallée, stationner une fois et privilégier les navettes disponibles. Marcher jusqu’à Lower Yosemite Fall puis pique-niquer près de Swinging Bridge. Regarder les grimpeurs aux jumelles depuis El Capitan Meadow.",
         nuit: "Motel à El Portal",
       },
@@ -47,13 +47,13 @@ const etapes = [
     jours: [
       {
         titre: "Traversée de la Sierra Nevada",
-        trajet: "El Portal → Tioga Pass → Mammoth Lakes", km: 205, duree: "4 h",
+        trajet: ["El Portal, CA", "Tioga Pass, CA", "Mammoth Lakes, CA"], km: 205, minutes: 240,
         programme: "Si Tioga Road est ouverte, s’arrêter à Olmsted Point et au lac Tenaya, puis redescendre vers Lee Vining. En cas de fermeture, remplacer les nuits des 6 et 7 par Bakersfield puis Barstow via Fresno et la CA-58, avant de rejoindre Las Vegas par l’I-15.",
         nuit: "Airbnb à Mammoth Lakes",
       },
       {
         titre: "Les lacs de montagne",
-        trajet: "Mammoth Lakes ↔ June Lake Loop", km: 75, duree: "1 h 30",
+        trajet: ["Mammoth Lakes, CA", "June Lake Loop, CA"], allerRetour: true, km: 75, minutes: 90,
         programme: "Prendre la route panoramique de June Lake, marcher sur les rives de Gull Lake et sortir le pique-nique. Après-midi libre à Mammoth pour une balade à vélo ou une pause au chalet avant la grande étape du lendemain.",
         nuit: "Airbnb à Mammoth Lakes",
       },
@@ -66,7 +66,7 @@ const etapes = [
     jours: [
       {
         titre: "De la montagne aux néons",
-        trajet: "Mammoth Lakes → Bishop → Tonopah → Las Vegas", km: 575, duree: "6 h 30",
+        trajet: ["Mammoth Lakes, CA", "Bishop, CA", "Tonopah, NV", "Las Vegas, NV"], km: 575, minutes: 390,
         programme: "Faire le plein et partir tôt. Passer par Bishop, l’US-6 et l’US-95 pour éviter la Vallée de la Mort. Alterner les conducteurs inscrits au contrat et prévoir une vraie pause à Tonopah. Dîner près du motel.",
         nuit: "Motel avec piscine à Las Vegas",
       },
@@ -84,7 +84,7 @@ const etapes = [
     jours: [
       {
         titre: "Cap sur les falaises de Zion",
-        trajet: "Las Vegas → St. George → Springdale", km: 260, duree: "3 h",
+        trajet: ["Las Vegas, NV", "St. George, UT", "Springdale, UT"], km: 260, minutes: 180,
         programme: "Avancer les montres d’une heure en entrant dans l’Utah. Déjeuner à St. George puis s’installer à Springdale. Repérer la navette pour demain et parcourir un tronçon du Pa’rus Trail en fin de journée s’il fait assez frais.",
         nuit: "Motel à Springdale",
       },
@@ -95,7 +95,7 @@ const etapes = [
       },
       {
         titre: "Les cheminées de fée de Bryce",
-        trajet: "Springdale → Bryce Canyon City", km: 145, duree: "2 h 15",
+        trajet: ["Springdale, UT", "Bryce Canyon City, UT"], km: 145, minutes: 135,
         programme: "Traverser l’est de Zion par la route du mont Carmel si elle est ouverte. À Bryce, relier Sunrise Point et Sunset Point par le sentier de crête. Rester en hauteur pour admirer les hoodoos, sans s’exposer en cas d’orage.",
         nuit: "Motel à Bryce Canyon City",
       },
@@ -108,13 +108,13 @@ const etapes = [
     jours: [
       {
         titre: "Les courbes du Colorado",
-        trajet: "Bryce Canyon City → Kanab → Page", km: 250, duree: "3 h",
+        trajet: ["Bryce Canyon City, UT", "Kanab, UT", "Page, AZ"], km: 250, minutes: 180,
         programme: "Passer par Kanab puis rejoindre Page, une heure en arrière en juillet. Après une pause au frais, marcher jusqu’au belvédère de Horseshoe Bend si la température le permet. Emporter de l’eau même pour cette courte balade sans ombre.",
         nuit: "Motel à Page",
       },
       {
         titre: "Antelope Canyon et les mesas",
-        trajet: "Page → Kayenta → Monument Valley", km: 205, duree: "2 h 30",
+        trajet: ["Page, AZ", "Kayenta, AZ", "Monument Valley Navajo Tribal Park"], km: 205, minutes: 150,
         programme: "Prévoir une visite guidée matinale d’Antelope Canyon, sous réserve des conditions de crue. Confirmer l’heure de rendez-vous avec le guide. Rejoindre Monument Valley à l’heure de la Nation navajo (+1 h sur Page). Admirer les Mittens depuis le belvédère.",
         nuit: "Motel à Monument Valley",
       },
@@ -127,13 +127,13 @@ const etapes = [
     jours: [
       {
         titre: "L’entrée par Desert View",
-        trajet: "Monument Valley → Cameron → Tusayan", km: 300, duree: "4 h",
+        trajet: ["Monument Valley Navajo Tribal Park", "Cameron, AZ", "Desert View Watchtower, AZ", "Tusayan, AZ"], km: 300, minutes: 240,
         programme: "Au lever du soleil, privilégier une excursion avec un guide navajo plutôt que la piste en SUV de location. Partir vers la rive sud du Grand Canyon via Cameron. S’arrêter à Desert View puis à Grandview Point. Reculer la montre d’une heure en quittant le territoire navajo.",
         nuit: "Motel à Tusayan",
       },
       {
         titre: "Panoramas de la rive sud",
-        trajet: "Tusayan ↔ Grand Canyon Village", km: 25, duree: "40 min",
+        trajet: ["Tusayan, AZ", "Grand Canyon Village, AZ"], allerRetour: true, km: 25, minutes: 40,
         programme: "Lever du soleil à Mather Point, puis balade sur le Rim Trail jusqu’au musée de géologie de Yavapai. Après une pause à l’ombre, utiliser les navettes pour rejoindre les belvédères de Hermit Road. Ne pas descendre dans le canyon par forte chaleur.",
         nuit: "Motel à Tusayan",
       },
@@ -146,7 +146,7 @@ const etapes = [
     jours: [
       {
         titre: "Enseignes rétro et diners",
-        trajet: "Tusayan → Williams → Seligman → Kingman", km: 310, duree: "4 h",
+        trajet: ["Tusayan, AZ", "Williams, AZ", "Seligman, AZ", "Peach Springs, AZ", "Kingman, AZ"], km: 310, minutes: 240,
         programme: "Prendre le petit déjeuner à Williams, puis rejoindre Seligman et ses vitrines colorées. Suivre la portion historique de la Route 66 par Peach Springs et Hackberry. À Kingman, partager un milkshake et choisir ensemble la playlist du dernier grand trajet.",
         nuit: "Motel à Kingman",
       },
@@ -159,13 +159,13 @@ const etapes = [
     jours: [
       {
         titre: "Retour vers le Pacifique",
-        trajet: "Kingman → Barstow → Santa Monica", km: 550, duree: "6 h",
+        trajet: ["Kingman, AZ", "Barstow, CA", "Santa Monica, CA"], km: 550, minutes: 360,
         programme: "Traverser le Mojave par l’I-40 avant les fortes chaleurs, réservoir plein et eau en réserve. Déjeuner à Barstow. Garder une marge pour le trafic de Los Angeles avant de retrouver le Pacifique sur la jetée de Santa Monica.",
         nuit: "Airbnb avec parking à Santa Monica",
       },
       {
         titre: "Hollywood et Griffith Park",
-        trajet: "Santa Monica ↔ Hollywood et Griffith Park", km: 65, duree: "2 h",
+        trajet: ["Santa Monica, CA", "Hollywood Boulevard, Los Angeles, CA", "Griffith Observatory, Los Angeles, CA"], allerRetour: true, km: 65, minutes: 120,
         programme: "Choisir en famille une visite de studios à réserver en amont ou une promenade sur Hollywood Boulevard. En fin d’après-midi, rejoindre l’observatoire Griffith pour voir le panneau Hollywood puis les lumières de la ville.",
         nuit: "Airbnb avec parking à Santa Monica",
       },
@@ -176,7 +176,7 @@ const etapes = [
       },
       {
         titre: "Dernier matin en Californie",
-        trajet: "Santa Monica → Aéroport de Los Angeles", km: 20, duree: "45 min",
+        trajet: ["Santa Monica, CA", "Aéroport de Los Angeles (LAX), CA"], km: 20, minutes: 45,
         programme: "Selon l’heure du vol, prendre un dernier brunch près de la plage. Prévoir du temps pour le trafic, le plein, l’état des lieux du SUV et le transfert au terminal de LAX. Vérifier l’heure d’arrivée recommandée par la compagnie.",
       },
     ],
