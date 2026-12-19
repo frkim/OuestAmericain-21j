@@ -1,0 +1,10 @@
+{
+  "name": "ouestamericain21j",
+  "version": "1.0.0",
+  "description": "Carnet de voyage en famille dans l’Ouest américain — juillet 2028",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1"
+  },
+  "private": true,
+  "license": "MIT"
+}
