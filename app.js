@@ -42,6 +42,34 @@ document.querySelector("#trajets tbody").innerHTML = trajets.map(jour => {
   </tr>`;
 }).join("");
 
+const voyageurs = 4;
+const depenses = [
+  ["Vols multi-destinations", "billets", voyageurs, 1100],
+  ["Airbnb pour quatre", "nuits", 8, 250],
+  ["Motels pour quatre", "nuits", 12, 180],
+  ["Repas et courses", "journées-personnes", jours.length * voyageurs, 45],
+  ["Location du SUV, assurance et aller simple", "jours", 18, 95],
+  ["Essence à 10 L/100 km", "L", Math.ceil(distance / 10), 1.20],
+  ["Parkings et transports locaux", "forfait", 1, 300],
+  ["ESTA si éligibles", "demandes", voyageurs, 45],
+  ["Assurance voyage", "adultes", voyageurs, 90],
+  ["Parcs nationaux (pass non-résident)", "pass", 1, 250],
+  ["Antelope Canyon et Monument Valley", "adultes", voyageurs, 180],
+  ["Alcatraz, vélos et spectacles", "adultes", voyageurs, 220],
+  ["Imprévus", "réserve", 1, 800],
+];
+const euros = montant => montant.toLocaleString("fr-FR", {
+  style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(montant) ? 0 : 2,
+});
+let total = 0;
+document.querySelector("#budget tbody").innerHTML = depenses.map(([poste, unite, quantite, prix]) => {
+  const montant = quantite * prix;
+  total += montant;
+  return `<tr><th scope="row">${poste}</th><td>${quantite} ${unite} × ${euros(prix)}</td><td>${euros(montant)}</td></tr>`;
+}).join("");
+document.querySelector("#total").textContent = euros(total);
+document.querySelector("#moyenne").textContent = euros(total / voyageurs);
+
 const nav = document.querySelector("nav");
 const menu = document.querySelector(".menu");
 function afficherMenu(ouvert) {

@@ -30,6 +30,7 @@
         <a href="#itineraire">Itinéraire</a>
         <a href="#carte">Carte</a>
         <a href="#trajets">Trajets</a>
+        <a href="#budget">Budget</a>
         <a href="#infos">Infos pratiques</a>
       </nav>
       <button class="btn journal"><svg><use href="#book"/></svg>Mon carnet</button>
@@ -66,7 +67,7 @@
           <button aria-pressed="false" aria-label="Liste" title="Liste"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></svg></button>
         </div>
       </div>
-      <noscript>Activez JavaScript pour afficher les étapes et utiliser le carnet.</noscript>
+      <noscript>Activez JavaScript pour afficher les étapes, les trajets et le budget et utiliser le carnet.</noscript>
       <div id="stages"></div>
     </section>
     <section class="wrap block" id="carte">
@@ -103,13 +104,45 @@
         </table>
       </div>
     </section>
+    <section class="wrap block" id="budget">
+      <p class="kicker">Pour quatre adultes</p>
+      <h2>Budget estimé</h2>
+      <p>Enveloppes indicatives en euros pour 21 jours en juillet 2028, vols compris. Les prix incluent une provision pour les taxes et frais. À revoir selon les devis, le taux de change et les tarifs officiels avant de réserver.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Budget familial">
+        <table aria-label="Dépenses estimées en euros">
+          <thead><tr><th>Poste</th><th>Base de calcul</th><th>Pour quatre</th></tr></thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr><th colspan="2">Total pour quatre</th><td id="total"></td></tr>
+            <tr><th colspan="2">Moyenne par personne</th><td id="moyenne"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
     <section class="wrap block" id="infos">
       <p class="kicker">Avant de partir</p>
       <h2>Infos pratiques</h2>
       <p>Dates proposées : du 1ᵉʳ au 21 juillet 2028. Les durées de conduite sont estimées hors pauses et trafic. Rien n’est réservé : les conditions d’accès, horaires et tarifs de 2028 restent à confirmer.</p>
       <details>
         <summary>Formalités pour quatre adultes</summary>
-        <p>Pour chacun, vérifier passeport, conditions d’entrée et nécessité d’un visa ou d’une <a href="https://esta.cbp.dhs.gov/">autorisation ESTA</a> selon la nationalité et la situation. Prévoir une assurance santé et rapatriement. À 18 et 20 ans, les enfants comptent comme adultes pour les réservations, mais les jeux d’argent à Las Vegas et l’alcool restent interdits avant 21 ans.</p>
+        <ul>
+          <li><strong>Passeport :</strong> vérifier pour chacun la validité exigée selon sa nationalité et la concordance du nom avec les billets. Un passeport électronique est requis pour le programme d’exemption de visa.</li>
+          <li><strong>ESTA ou visa :</strong> vérifier l’<a href="https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html">éligibilité à l’exemption de visa</a> selon la nationalité et les voyages antérieurs. Pour ce séjour touristique de moins de 90 jours, chaque voyageur éligible doit obtenir sa propre <a href="https://esta.cbp.dhs.gov/">autorisation ESTA sur le site officiel</a> avant l’embarquement. Sinon, entamer les démarches de visa suffisamment tôt.</li>
+          <li><strong>À garder à portée de main :</strong> billets de retour, adresse du premier logement, confirmations de réservation, permis des conducteurs et carte de paiement acceptée pour la caution du SUV.</li>
+          <li><strong>Santé :</strong> vérifier les plafonds de couverture aux États-Unis, l’hospitalisation et le rapatriement. Emporter l’attestation d’assurance et le numéro d’assistance.</li>
+        </ul>
+        <p>Revoir les conditions d’entrée avant le départ en 2028. À 18 et 20 ans, les enfants comptent comme adultes pour les réservations, mais les jeux d’argent à Las Vegas et l’alcool restent interdits avant 21 ans.</p>
+      </details>
+      <details>
+        <summary>Affaires à prendre par personne</summary>
+        <p>Pour trois semaines avec une lessive chaque semaine, prévoir des couches légères pour le désert et de quoi se couvrir sur la baie et en altitude.</p>
+        <ul>
+          <li><strong>Vêtements :</strong> 7 tee-shirts respirants, 2 chemises à manches longues, 2 shorts, 2 pantalons légers, 1 polaire et 1 coupe-vent imperméable.</li>
+          <li><strong>Change :</strong> 8 sous-vêtements, 8 paires de chaussettes dont 3 de randonnée, 1 pyjama et 1 maillot de bain.</li>
+          <li><strong>Marche :</strong> chaussures de randonnée déjà portées, sandales, sac à dos de journée, gourdes, chapeau, lunettes de soleil et crème solaire.</li>
+          <li><strong>Électronique :</strong> téléphone avec cartes hors ligne, chargeur compatible 100–240 V, câbles, adaptateur de prise américaine (type A ou B) et batterie externe en cabine.</li>
+          <li><strong>Toilette et santé :</strong> trousse de toilette, serviette à séchage rapide, pansements pour ampoules, traitements habituels et ordonnances.</li>
+        </ul>
       </details>
       <details>
         <summary>Airbnb et motels : 20 nuits à réserver</summary>
@@ -117,9 +150,9 @@
         <p>Privilégier d’abord les nuits près de Yosemite, Zion, Bryce, Monument Valley et du Grand Canyon. Garder les 6 et 7 juillet flexibles pour la traversée de la Sierra Nevada.</p>
       </details>
       <details>
-        <summary>SUV, carburant et budget</summary>
+        <summary>SUV et carburant</summary>
         <p>Pas de voiture à San Francisco : retrait le 4 juillet (confirmer l’ouverture du comptoir ce jour férié), restitution à LAX le 21. Comparer les frais d’aller simple, le volume pour quatre valises, l’assurance, les franchises et les conducteurs supplémentaires. Vérifier les permis acceptés et les restrictions d’âge. Ne pas emprunter de piste non autorisée par le contrat.</p>
-        <p>Pour estimer le budget familial, additionner quatre vols multi-destinations, les 20 nuits, la location, les repas, les entrées, les visites guidées et les parkings. À 10 L/100 km, compter environ 336 L d’essence avant les détours. Faire le plein avant les longues portions désertiques.</p>
+        <p>Le <a href="#budget">budget</a> suppose une consommation de 10 L/100 km avant les détours. Faire le plein avant les longues portions désertiques.</p>
       </details>
       <details>
         <summary>Accès aux parcs et réservations</summary>
