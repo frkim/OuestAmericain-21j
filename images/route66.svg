@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#29768c"/><stop offset=".65" stop-color="#ffcc80"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v350H0Z"/>
+  <circle cx="253" cy="165" r="81" fill="#ffedae"/>
+  <path fill="#ffe7ae" d="M100 119l122-12 102 7-141 6Zm214-44 158-22 56 5Z"/>
+  <path fill="#b95e41" d="M0 146l40 13 81 5 53 28 46-10 58 24 82-38 51 8 15-27 77-38 97 48v191H0Z"/>
+  <path fill="#743331" d="M0 171l55 22 116 12 103 10 113-11 123-41 90 13v174H0Z"/>
+  <path fill="#eb7a38" d="M0 216h600v134H0Z"/>
+  <path fill="#aa442b" d="M0 234l169-13-58 17 98 7L0 324Zm600-9-182 1-60 9 100 11-72 8 214 74Z"/>
+  <path fill="#313643" d="M0 350l271-134h15l212 134Z"/>
+  <path fill="#ffe0a0" d="M23 350l249-134L48 350Zm431 0L285 216l189 134Zm-225 0 20-43h13l-13 43Zm26-63 8-25h7l-6 25Zm12-37 11-34-7 34Z"/>
+  <path fill="#353642" d="M423 327V115h16v212l102 6H406Z"/>
+  <path stroke="#fff3d9" stroke-width="6" fill="#253842" d="M430 59q43 22 71 1l27 32c-41 48 36 98-98 134-134-36-57-86-98-134l27-32q28 21 71-1Z"/>
+  <path stroke="#ffebc9" stroke-width="4" d="M355 119h149"/>
+  <g text-anchor="middle" font-family="sans-serif" font-weight="bold" fill="#fff2d5">
+    <text x="430" y="109" font-size="29">ROUTE</text><text x="430" y="188" font-size="82">66</text>
+  </g>
+</svg>
